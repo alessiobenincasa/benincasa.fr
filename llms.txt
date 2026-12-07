@@ -1,5 +1,5 @@
 # Alessio Benincasa
-> Consultant et formateur IA en France. Installe Claude dans les services d'entreprises de taille intermédiaire, forme les équipes sur place, et entretient chaque mois les compétences livrées (plugin versionné). 
+> Consultant et formateur IA en France. Construit des agents Claude sur les vraies tâches des PME, des ETI et des indépendants, en formation sur place ou en consulting par packs de séances en visio, et entretient chaque mois les compétences livrées.
 
 ## Pages
 - [Accueil](https://benincasa.fr/): offre, méthode en trois étapes, prix, questions fréquentes
@@ -7,3 +7,5 @@
 ## Faits
 - Organisme de formation déclaré sous le numéro 11941443494 (ne vaut pas agrément de l'État)
 - Contact : alessio@benincasa.fr
+- Avis : 5/5 sur 16 avis Malt, 19 projets (https://en.malt.fr/profile/alessiobenincasa1)
+- Réseaux : https://www.linkedin.com/in/alessio-benincasa1/, https://www.instagram.com/alessiobenincasa/, https://www.youtube.com/@alessio_benincasa
