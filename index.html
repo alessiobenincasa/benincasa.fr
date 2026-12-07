@@ -125,11 +125,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 #consentement p{margin:0 0 10px}#consentement .choix{margin:0}
 #consentement button{font-family:var(--sans);font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;background:var(--orange);color:#000}
 #consentement button.secondaire{background:#eceee9;color:var(--ink)}
-.reseaux{display:flex;gap:10px}
-.reseaux a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);color:#fff}
-.reseaux a:hover,.reseaux a:focus-visible{background:var(--orange);border-color:var(--orange);color:#000}
-.reseaux svg{width:20px;height:20px;fill:currentColor}
-footer.pied .reseaux a{border-color:var(--line);color:var(--ink)}
+.reseaux{display:flex;gap:14px;perspective:600px}
+.reseaux a{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;color:#fff;transform:rotateX(14deg) rotateY(-12deg);transform-style:preserve-3d;transition:transform .25s ease;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -5px 0 rgba(0,0,0,.28),0 6px 0 var(--bord),0 14px 18px rgba(0,0,0,.45)}
+.reseaux a::after{content:"";position:absolute;inset:3px 3px 50% 3px;border-radius:11px 11px 40% 40%;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0));pointer-events:none}
+.reseaux a:hover,.reseaux a:focus-visible{transform:rotateX(0) rotateY(0) translateY(-3px)}
+.reseaux a[aria-label=LinkedIn]{background:linear-gradient(145deg,#2f8be6,#0a66c2 55%,#074f97);--bord:#053d75}
+.reseaux a[aria-label=Instagram]{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);--bord:#8a1a6c}
+.reseaux a[aria-label=YouTube]{background:linear-gradient(145deg,#ff4d4d,#ff0000 55%,#c00000);--bord:#8c0000}
+.reseaux svg{width:24px;height:24px;fill:#fff;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));transform:translateZ(8px)}
+footer.pied .reseaux{margin-bottom:14px}
+.offres{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.offre{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:14px;padding:22px 22px 18px}
+.offre h3{margin-top:0}
+.offre p{font-size:17px}
+@media (max-width:720px){.offres{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -158,11 +168,17 @@ footer.pied .reseaux a{border-color:var(--line);color:var(--ink)}
 <p>Ce qui t'a manqué, c'est quelqu'un qui fait vivre ce qui a été construit. C'est exactement mon travail.</p>
 
 <h2>Deux façons de travailler avec moi</h2>
-<h3>La formation sur place</h3>
-<p>Je viens dans tes locaux pour une journée avec ton équipe. Nous partons de vos vraies tâches et de vos fichiers, chacun lance sa compétence devant moi, et nous corrigeons jusqu'à ce qu'elle tienne. Le soir même, ça tourne.</p>
-<h3>Le consulting, en pack de séances</h3>
-<p>Nous nous voyons en visio, toi et moi. Je t'aide à choisir les tâches qui te rapportent le plus, puis nous construisons ensemble ton premier agent sur un cas réel. Tu prends le pack de séances qui correspond à ton projet.</p>
-<p>Dans les deux cas, je peux ensuite entretenir tes compétences chaque mois. Quand Claude ou un fichier change, je les reprends, je les reteste, et tu reçois un mot avec une courte vidéo.</p>
+<div class="offres">
+  <article class="offre">
+    <h3>La formation sur place</h3>
+    <p>Je viens dans tes locaux pour une journée avec ton équipe. Chacun lance son assistant IA devant moi, et nous le corrigeons jusqu'à ce qu'il tienne. Ton équipe repart avec ses vrais agents IA, qui tournent à l'issue de la séance.</p>
+  </article>
+  <article class="offre">
+    <h3>Le consulting, en pack de séances</h3>
+    <p>Nous nous voyons en visio, toi et moi. Je t'aide à choisir les tâches qui te rapportent le plus, puis nous construisons ensemble ton premier agent sur un cas réel. Tu prends le pack de séances qui correspond à ton projet.</p>
+  </article>
+</div>
+<p>Dans les deux cas, je peux ensuite entretenir tes assistants IA chaque mois. Quand Claude ou un fichier change, je les reprends, je les reteste, et tu reçois un mot avec une courte vidéo.</p>
 <p>Le prix dépend de ton projet. Je te le donne en cinq minutes au téléphone.</p>
 
 <h2>Pour commencer</h2>
@@ -173,7 +189,7 @@ footer.pied .reseaux a{border-color:var(--line);color:var(--ink)}
 </ol>
 
 <h2>Ce que ça change pour toi</h2>
-<p>Le travail répétitif passe à Claude, et tu gardes ton temps pour vendre, livrer et décider. Tu peux prendre un client de plus sans recruter quelqu'un de plus. Et chaque mois, une compétence s'ajoute à celles qui tournent déjà.</p>
+<p>Le travail répétitif passe à Claude, et tu gardes ton temps pour servir tes clients. Tu peux prendre un client de plus sans recruter quelqu'un de plus. Et chaque mois, une compétence s'ajoute à celles qui tournent déjà.</p>
 
 <h2 id="fiche">La fiche de cadrage</h2>
 <p>Douze questions à te poser avant de confier une tâche à Claude. La tâche, le fichier, qui vérifie, ce qui doit rester chez toi. Si tu réponds aux douze, tu sais si ça vaut un appel.</p>
