@@ -87,8 +87,8 @@ body{margin:0;background:var(--papier);color:var(--ink);font-family:var(--sans);
 .signature b{font-family:var(--serif);font-weight:400;font-size:24px;color:#fff;margin-right:10px}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,72px);line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .hero .lede{font-size:19px;color:#d5d9de;max-width:52ch;margin:22px 0 0}
-.portrait{position:relative;justify-self:center;align-self:end;width:min(100%,540px);margin:0 0 -64px}
-.portrait img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 24px rgba(127,178,255,.18))}
+.portrait{position:relative;justify-self:center;align-self:center;width:min(100%,540px);margin:-24px 0 0}
+.portrait img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 24px rgba(127,178,255,.18));-webkit-mask-image:linear-gradient(#000 78%,transparent 98%);mask-image:linear-gradient(#000 78%,transparent 98%)}
 @keyframes tour{to{transform:rotate(1turn)}}
 .btn{display:inline-block;background:var(--orange);color:#000;font-family:var(--sans);font-weight:600;font-size:17px;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
 .btn:hover,.btn:focus{background:#f0936f}
@@ -148,7 +148,7 @@ footer.pied .reseaux{margin-bottom:14px}
     <h1>Tourne à l'IA, grandis sans recruter, et garde la marge pour toi.</h1>
     <p class="lede">Je viens chez toi, ou je te retrouve en visio, et je construis avec toi des agents Claude sur tes vraies tâches. Ensuite je les entretiens chaque mois, pour qu'ils tournent encore quand Claude ou tes fichiers changent.</p>
     <div class="cta">
-    <a class="btn" href="https://click.benincasa.fr/fiche-de-cadrage" onclick="try{gtag('event','fiche_bouton',{link_url:this.href})}catch(e){}">Recevoir la fiche de cadrage</a>
+    <a class="btn" href="https://click.benincasa.fr/fiche-de-cadrage" onclick="try{gtag('event','fiche_bouton',{link_url:this.href})}catch(e){}">Recevoir ma roadmap IA offerte</a>
   
     <nav class="reseaux" aria-label="Mes réseaux">
       <a href="https://www.linkedin.com/in/alessio-benincasa1/" rel="me" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.55h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.87v5.53h-4v-4.9c0-1.17-.02-2.68-1.67-2.68-1.67 0-1.93 1.27-1.93 2.6v4.98h-4z"/></svg></a>
@@ -184,7 +184,7 @@ footer.pied .reseaux{margin-bottom:14px}
 
 <h2>Pour commencer</h2>
 <ol class="steps">
-  <li><div><strong>Tu reçois la fiche de cadrage.</strong> Douze questions pour repérer la première tâche à confier à Claude, à remplir en dix minutes.</div></li>
+  <li><div><strong>Tu reçois ta roadmap IA.</strong> Les étapes pour repérer la première tâche à confier à Claude et passer à tes premiers agents IA.</div></li>
   <li><div><strong>Nous nous appelons cinq minutes.</strong> Tu me dis ce qui te prend le plus de temps, je te dis si je peux t'aider et combien ça coûte.</div></li>
   <li><div><strong>Tu choisis ta formule.</strong> La journée sur place pour ton équipe, ou le pack de consulting pour avancer à ton rythme.</div></li>
 </ol>
@@ -192,15 +192,15 @@ footer.pied .reseaux{margin-bottom:14px}
 <h2>Ce que ça change pour toi</h2>
 <p>Le travail répétitif passe à Claude, et tu gardes ton temps pour servir tes clients. Tu peux prendre un client de plus sans recruter quelqu'un de plus. Et chaque mois, une compétence s'ajoute à celles qui tournent déjà.</p>
 
-<h2 id="fiche">La fiche de cadrage</h2>
-<p>Douze questions à te poser avant de confier une tâche à Claude. La tâche, le fichier, qui vérifie, ce qui doit rester chez toi. Si tu réponds aux douze, tu sais si ça vaut un appel.</p>
+<h2 id="fiche">Ta roadmap IA offerte</h2>
+<p>Les étapes pour passer du copier-coller à tes premiers agents IA, et grandir sans recruter. Tu sais par quelle tâche commencer, et ce que ça vaut pour ton activité.</p>
 <form class="capture" action="https://click.benincasa.fr/fiche-de-cadrage" method="get" onsubmit="try{gtag('event','form_submit')}catch(e){}">
   <label for="email">Ton adresse email</label>
   <div class="row">
     <input type="email" id="email" name="email" required autocomplete="email" placeholder="prenom@entreprise.fr">
-    <button class="btn" type="submit">Recevoir la fiche</button>
+    <button class="btn" type="submit">Recevoir ma roadmap</button>
   </div>
-  <small>Tu reçois la fiche tout de suite, puis un email par semaine avec une tâche réglée à l'écran. Désinscription en un clic, à chaque envoi.</small>
+  <small>Tu reçois la roadmap tout de suite, puis un email par semaine avec une tâche réglée à l'écran. Désinscription en un clic, à chaque envoi.</small>
 </form>
 
 <h2>Les questions que tu te poses</h2>
@@ -214,7 +214,7 @@ footer.pied .reseaux{margin-bottom:14px}
 <p>J'ai construit ce travail pour que ça continue de marcher chez toi, et pour que ce soit moi qui m'en occupe. Si tu veux voir ce que mes clients en disent, <a href="https://en.malt.fr/profile/alessiobenincasa1">mes avis sont sur Malt</a>.</p>
 <p>Alessio</p>
 
-<div class="cta"><a class="btn" href="https://click.benincasa.fr/fiche-de-cadrage" onclick="try{gtag('event','fiche_bouton',{link_url:this.href})}catch(e){}">Recevoir la fiche de cadrage</a><span class="note">ou écris-moi, alessio@benincasa.fr</span></div>
+<div class="cta"><a class="btn" href="https://click.benincasa.fr/fiche-de-cadrage" onclick="try{gtag('event','fiche_bouton',{link_url:this.href})}catch(e){}">Recevoir ma roadmap IA offerte</a><span class="note">ou écris-moi, alessio@benincasa.fr</span></div>
 
 <footer class="pied">
 <nav class="reseaux" aria-label="Mes réseaux">
