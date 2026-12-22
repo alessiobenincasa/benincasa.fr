@@ -31,7 +31,8 @@ try{if(localStorage.getItem('mesure')==='oui')mesureCharger();}catch(e){}
 <meta name="twitter:description" content="Tourne à l'IA, grandis sans recruter, garde ta marge. Formation sur place ou consulting en visio, avec des agents Claude construits sur tes tâches.">
 <meta name="twitter:image" content="https://benincasa.fr/og.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="preload" as="image" href="/img/alessio-benincasa.jpg" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 860px)" href="/img/accueil/noyau-m.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 861px)" href="/img/accueil/noyau-1600.webp" imagesrcset="/img/accueil/noyau-960.webp 960w, /img/accueil/noyau-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <meta name="theme-color" content="#f7f7f5">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -209,22 +210,77 @@ main .card > .link { justify-self: start; }
 .statement h2.t-label { font-family: var(--font-text); font-size: var(--t-small); font-weight: 500; letter-spacing: 0; line-height: 1.4; }
 .suite-offres { margin-top: var(--s-6); }
 main .card p a, .stack-4 p a { text-decoration: underline; text-underline-offset: 3px; }
+/* en-tête en défilement */
+main > section.film { position: relative; display: block; height: 900vh !important; min-height: 0 !important; padding: 0 !important; margin: 0; overflow: visible; background: #05080d; color: #f4f6f7; }
+.film__cadre { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.film .scene { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transform-origin: var(--ox, 50%) var(--oy, 50%); will-change: transform, opacity; }
+.film picture:first-child .scene { opacity: 1; }
+.film__voile { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.film__voile::before, .film__voile::after { content: ""; position: absolute; inset: 0; }
+.film__voile::before { background: linear-gradient(90deg, rgba(5,8,13,.88) 0%, rgba(5,8,13,.62) 32%, rgba(5,8,13,0) 58%); opacity: var(--vg, 1); }
+.film__voile::after { background: linear-gradient(270deg, rgba(5,8,13,.88) 0%, rgba(5,8,13,.62) 32%, rgba(5,8,13,0) 58%); opacity: calc(1 - var(--vg, 1)); }
+.film__texte { position: absolute; z-index: 20; top: 0; bottom: 0; left: max(24px, calc((100vw - 1240px) / 2)); width: min(31rem, 32vw); display: flex; flex-direction: column; justify-content: center; opacity: 0; pointer-events: none; }
+.film__texte--d { left: auto; right: max(24px, calc((100vw - 1240px) / 2)); width: min(27rem, 31vw); }
+.film__texte:first-of-type { opacity: 1; pointer-events: auto; }
+.film h1, .film h2 { margin: 0; color: #f4f6f7; font-family: var(--font-display); font-weight: 500; letter-spacing: -.03em; line-height: 1.06; text-wrap: balance; }
+.film h1 { font-size: clamp(2rem, 3.2vw, 3.2rem); }
+.film h2 { font-size: clamp(1.9rem, 3vw, 3rem); }
+.film__texte p { margin: 18px 0 0; font-size: 1.12rem; line-height: 1.5; color: #d5dce1; }
+.film__texte p.film__note { font-size: .92rem; color: #b6c0c7; }
+.film__texte a { color: #7fd6fc; text-decoration: underline; text-underline-offset: 3px; }
+.film__rdv { position: absolute; z-index: 30; left: 50%; bottom: 30px; transform: translateX(-50%); display: grid; justify-items: center; gap: 14px; }
+.film__rdv a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 12px; background: #37bdf8; color: #000; font: 600 1.05rem/1 var(--font-text); text-decoration: none; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.film__rdv a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .film__rdv a:hover { background: #6bd0fb; } }
+.film__capsule { width: 132px; height: 20px; padding: 5px 9px; border-radius: 10px; border: 1px solid rgba(244,246,247,.55); background: rgba(5,8,13,.6); box-sizing: border-box; }
+.film__capsule i { display: block; height: 100%; border-radius: 4px; background: #37bdf8; transform-origin: 0 50%; transform: scaleX(calc(.04 + .96 * var(--p, 0))); }
+.film__ia { margin: 0; padding: 10px 24px; background: #05080d; color: #a9b4bb; font-size: .82rem; text-align: center; }
+@media (max-width: 860px) {
+  .film .scene { height: 58%; }
+  .film__voile::before { background: linear-gradient(180deg, rgba(5,8,13,.5) 0%, rgba(5,8,13,0) 16%, rgba(5,8,13,0) 34%, #05080d 57.5%); opacity: 1; }
+  .film__voile::after { display: none; }
+  .film__texte, .film__texte--d { left: 20px; right: 20px; top: auto; bottom: 128px; width: auto; justify-content: flex-end; }
+  .film h1 { font-size: clamp(1.55rem, 6.6vw, 2.1rem); } .film h2 { font-size: clamp(1.7rem, 7.2vw, 2.3rem); }
+  .film__texte p { font-size: 1rem; margin-top: 10px; } .film__texte p.film__note { display: none; }
+  .film__rdv { left: 20px; right: 20px; bottom: 20px; transform: none; justify-items: stretch; } .film__capsule { justify-self: center; }
+}
+/* le menu reste en haut pendant toute la traversée, avec le portrait */
+body > .nav { position: fixed !important; inset: 0 0 auto 0; width: 100%; z-index: 40; transform: none !important; translate: none !important; opacity: 1 !important; visibility: visible !important; background: #f7f7f5; }
+.nav__logo { gap: 12px; }
+.nav__logo .nav__buste { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+@media (max-width: 860px) { .nav__logo { gap: 8px; } .nav__logo .nav__buste { width: 42px; height: 42px; } }
+main > section.section[id] { scroll-margin-top: 72px; }
+/* les scènes commencent sous le menu, pour ne couper aucune tête */
+.film .scene { top: 72px; height: calc(100% - 72px); object-position: 50% 12%; }
+@media (max-width: 860px) { .film .scene { top: 56px; height: calc(58% - 56px); object-position: 50% 0; } .nav__toggle { margin-left: auto !important; } }
+/* passages de couleur entre les blocs : la nuit du laboratoire devient le jour, teinte de la première scène vers celle du matin */
+:root { --nuit: #05080d; --papier: #f7f7f5; --passage: clamp(200px, 32vh, 340px); --p-inv-bg: #05080d;
+  --aube: #05080d 0%, #091722 14%, #12303f 30%, #2f5f78 46%, #6f9fb7 61%, #aecddb 75%, #dde9ec 88%, #f7f7f5 100%;
+  --soir: #f7f7f5 0%, #dde9ec 12%, #aecddb 25%, #6f9fb7 39%, #2f5f78 54%, #12303f 70%, #091722 86%, #05080d 100%; }
+.film__ia { height: var(--passage); box-sizing: border-box; padding-top: 14px; background: linear-gradient(180deg, var(--aube)); }
+main > section.section#methode { padding-block: calc(var(--passage) + 24px); background: linear-gradient(180deg, var(--soir)) top / 100% var(--passage) no-repeat, linear-gradient(180deg, var(--aube)) bottom / 100% var(--passage) no-repeat, var(--nuit); }
+footer.closing#contact { border-top: 0; padding-top: calc(var(--passage) + 24px); background: linear-gradient(180deg, var(--soir)) top / 100% var(--passage) no-repeat, var(--nuit); }
+/* la dernière scène descend dans la nuit avant le passage vers la page claire */
+.film__cadre::after { content: ""; position: absolute; z-index: 11; left: 0; right: 0; bottom: 0; height: 26%; pointer-events: none; background: linear-gradient(180deg, rgba(5,8,13,0) 0%, rgba(5,8,13,.3) 40%, rgba(5,8,13,.78) 76%, #05080d 100%); }
+.film__scenes { position: absolute; inset: 0; z-index: 0; isolation: isolate; }
 </style>
+<noscript><style>main>section.film{height:100vh!important}.film__cadre{position:relative}</style></noscript>
 </head>
 <body>
 <!-- même charte que /formation-claude-entreprise : Bricolage Grotesque et Figtree, bleu néon #37bdf8, sections à la hauteur de leur contenu ; texte de l'accueil du 7 décembre 2026 -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="/">Alessio Benincasa</a>
+    <a class="nav__logo" href="/"><img class="nav__buste" src="/img/accueil/alessio-buste.webp" alt="" width="52" height="52">Alessio Benincasa</a>
     <nav class="nav__links" aria-label="Principale">
       <div class="nav__item"><a class="nav__link" href="/formation-claude-entreprise">Formation Claude</a></div>
       <div class="nav__item"><a class="nav__link" href="#offre">Offres</a></div>
       <div class="nav__item"><a class="nav__link" href="#fiche">Roadmap IA</a></div>
+      <div class="nav__item"><a class="nav__link" href="#avis-suite">Avis</a></div>
       <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://click.benincasa.fr/fiche-de-cadrage" onclick="try{gtag('event','fiche_bouton',{link_url:this.href})}catch(e){}">Recevoir ma roadmap</a>
+      <a class="btn btn--primary" href="https://calendar.app.google/LuTg9FT7rQymhkB16" target="_blank" rel="noopener" onclick="try{gtag('event','rdv_bouton',{position:'rdv_menu'})}catch(e){}">Prendre un rendez-vous</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -233,24 +289,27 @@ main .card p a, .stack-4 p a { text-decoration: underline; text-underline-offset
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Consultant et formateur IA · France</p>
-        <h1 id="hero-h">Tourne à l'IA, grandis sans recruter, et garde la marge pour toi.</h1>
-        <p class="hero__lead">Je viens chez toi, ou je te retrouve en visio, et je construis avec toi des agents Claude sur tes vraies tâches. Ensuite je les entretiens chaque mois, pour qu'ils tournent encore quand Claude ou tes fichiers changent.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://click.benincasa.fr/fiche-de-cadrage" onclick="try{gtag('event','fiche_bouton',{link_url:this.href})}catch(e){}">Recevoir ma roadmap IA offerte<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/formation-claude-entreprise">Voir la formation Claude</a></div>
-        <p class="outils"><span class="tuile"><img src="/assets/icons/claude.svg" alt="Claude" width="38" height="38"></span><span class="tuile"><img src="/assets/icons/openai.svg" alt="ChatGPT" width="38" height="38"></span><span>Même méthode sur Claude et Claude Code, sur ChatGPT et Codex</span></p>
+  <section class="film" aria-labelledby="hero-h" data-trajets="1-noyau-scanner,2-scanner-bras,3-bras-essai,4-essai-pupitre,5-pupitre-sas">
+    <div class="film__cadre">
+      <div class="film__scenes">
+        <picture><source media="(max-width: 860px)" srcset="/img/accueil/noyau-m.webp"><img class="scene" src="/img/accueil/noyau-1600.webp" srcset="/img/accueil/noyau-960.webp 960w, /img/accueil/noyau-1600.webp 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" alt="Un ingénieur ouvre de la main un hologramme bleu, dans un laboratoire futuriste"></picture>
+        <picture><source media="(max-width: 860px)" data-srcset="/img/accueil/scanner-m.webp"><img class="scene" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/img/accueil/scanner-1600.webp" data-srcset="/img/accueil/scanner-960.webp 960w, /img/accueil/scanner-1600.webp 1600w" sizes="100vw" width="1600" height="900" decoding="async" alt="L'ingénieur glisse une facture froissée sous le faisceau d'un scanner"></picture>
+        <picture><source media="(max-width: 860px)" data-srcset="/img/accueil/bras-m.webp"><img class="scene" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/img/accueil/bras-1600.webp" data-srcset="/img/accueil/bras-960.webp 960w, /img/accueil/bras-1600.webp 1600w" sizes="100vw" width="1600" height="900" decoding="async" alt="L'ingénieur assemble une capsule lumineuse entre deux bras robotisés"></picture>
+        <picture><source media="(max-width: 860px)" data-srcset="/img/accueil/essai-m.webp"><img class="scene" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/img/accueil/essai-1600.webp" data-srcset="/img/accueil/essai-960.webp 960w, /img/accueil/essai-1600.webp 1600w" sizes="100vw" width="1600" height="900" decoding="async" alt="L'ingénieur surveille la capsule dans une cuve d'essai, un voyant est rouge"></picture>
+        <picture><source media="(max-width: 860px)" data-srcset="/img/accueil/pupitre-m.webp"><img class="scene" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/img/accueil/pupitre-1600.webp" data-srcset="/img/accueil/pupitre-960.webp 960w, /img/accueil/pupitre-1600.webp 1600w" sizes="100vw" width="1600" height="900" decoding="async" alt="L'ingénieur présente un gros bouton lumineux sur un pupitre"></picture>
+        <picture><source media="(max-width: 860px)" data-srcset="/img/accueil/sas-m.webp"><img class="scene" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/img/accueil/sas-1600.webp" data-srcset="/img/accueil/sas-960.webp 960w, /img/accueil/sas-1600.webp 1600w" sizes="100vw" width="1600" height="900" decoding="async" alt="Devant un sas ouvert sur le matin, l'ingénieur tend la capsule terminée"></picture>
       </div>
-      <div class="hero__media span-6 start-7">
-        <img src="/img/alessio-benincasa.jpg" alt="Alessio Benincasa, consultant et formateur IA, en costume sombre et lunettes" width="702" height="800" style="--ly-pos: 50% 20%" fetchpriority="high" data-source="client" data-subject="portrait du formateur">
-        <div class="ly-float">
-          <div class="ly-float__row"><img src="/assets/icons/malt.svg" alt="Malt" width="62" height="17" style="height:17px;width:auto"><span>16 avis, 19 projets livrés</span></div>
-          <div class="ly-float__title"><span aria-hidden="true" style="color:#f5b301;letter-spacing:2px">★★★★★</span> 5 sur 5</div>
-        </div>
-      </div>
-    </div></div>
+      <div class="film__voile" aria-hidden="true"></div>
+      <div class="film__texte"><h1 id="hero-h">Tourne à l'IA, grandis sans recruter, et garde la marge pour toi.</h1><p>Je viens chez toi, ou je te retrouve en visio, et je construis avec toi des agents Claude sur tes vraies tâches. Ensuite je les entretiens chaque mois, pour qu'ils tournent encore quand Claude ou tes fichiers changent.</p><p class="film__note">Consultant et formateur IA, sur Claude et Claude Code, sur ChatGPT et Codex. 5 sur 5 sur Malt, 16 avis. <a href="/formation-claude-entreprise">Voir la formation Claude</a></p></div>
+      <div class="film__texte film__texte--d"><h2>Nous partons d'une de tes vraies tâches.</h2><p>Une facture à rapprocher, un export à nettoyer, un tableau à refaire chaque lundi. Tu apportes le fichier, et nous commençons par lui.</p></div>
+      <div class="film__texte"><h2>Nous construisons ton agent ensemble.</h2><p>Tu écris la consigne avec moi, et tu le lances sur tes propres fichiers.</p></div>
+      <div class="film__texte film__texte--d"><h2>Nous le testons jusqu'à ce qu'il tienne.</h2><p>Un voyant rouge est une bonne nouvelle. L'erreur apparaît pendant l'essai, et nous la corrigeons.</p></div>
+      <div class="film__texte"><h2>Tu gardes la main sur le bouton.</h2><p>L'agent prépare le travail. Toi, tu vérifies, puis tu valides.</p></div>
+      <div class="film__texte"><h2>Tu repars avec.</h2><p>Tes agents restent chez toi. Ensuite, je peux les entretenir chaque mois.</p></div>
+      <div class="film__rdv"><a href="https://calendar.app.google/LuTg9FT7rQymhkB16" target="_blank" rel="noopener" onclick="try{gtag('event','rdv_bouton',{position:'film'})}catch(e){}">Prendre un rendez-vous</a><div class="film__capsule" aria-hidden="true"><i></i></div></div>
+    </div>
   </section>
+  <p class="film__ia">Les scènes et le personnage du laboratoire sont générés par IA.</p>
 
   <section class="section" id="reperes" aria-labelledby="reperes-h">
     <div class="wrap">
@@ -262,20 +321,17 @@ main .card p a, .stack-4 p a { text-decoration: underline; text-underline-offset
         <li class="nom"><strong>Dr Franck A.</strong><span>chirurgien-dentiste</span></li>
         <li><img src="/logos/click-and-prof.png" alt="" width="554" height="554" loading="lazy"><span>Click and Prof</span></li>
         <li><img src="/logos/academia.png" alt="" width="383" height="80" loading="lazy"><span>Academia Studio</span></li>
+        <li><img src="/logos/paname-avenue.png" alt="" width="160" height="160" loading="lazy"><span>Paname Avenue</span></li>
+        <li><img src="/logos/acee.png" alt="" width="256" height="256" loading="lazy"><span>ACEE</span></li>
         <li aria-hidden="true"><img src="/logos/exacompta.png" alt="" width="456" height="438" loading="lazy"><span>Exacompta</span></li>
         <li aria-hidden="true"><img src="/logos/maikers.png" alt="" width="100" height="100" loading="lazy"><span>Maikers</span></li>
         <li class="nom" aria-hidden="true"><strong>Dr Franck A.</strong><span>chirurgien-dentiste</span></li>
         <li aria-hidden="true"><img src="/logos/click-and-prof.png" alt="" width="554" height="554" loading="lazy"><span>Click and Prof</span></li>
         <li aria-hidden="true"><img src="/logos/academia.png" alt="" width="383" height="80" loading="lazy"><span>Academia Studio</span></li>
+        <li aria-hidden="true"><img src="/logos/paname-avenue.png" alt="" width="160" height="160" loading="lazy"><span>Paname Avenue</span></li>
+        <li aria-hidden="true"><img src="/logos/acee.png" alt="" width="256" height="256" loading="lazy"><span>ACEE</span></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="section statement" id="constat" data-moment="word-highlight" aria-labelledby="constat-h">
-    <div class="wrap">
-      <h2 class="t-label" id="constat-h">Tu as essayé l'IA, et trois semaines après, tu ne t'en sers plus ?</h2>
-      <p class="mo-wh__text">Je connais cette histoire. Tu as payé une formation, tout le monde était content, puis Claude a changé de version, ton fichier a changé de colonne, et ce qui marchait s'est arrêté. Tu étais pris par le reste, alors tu es revenu à tes copier-coller, et ton abonnement <strong>dort dans un onglet</strong>.</p>
     </div>
   </section>
 
@@ -332,6 +388,42 @@ main .card p a, .stack-4 p a { text-decoration: underline; text-underline-offset
     </div>
   </section>
 
+  <section class="section" id="avis-suite" aria-labelledby="avis-suite-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="avis-suite-h">Ce que mes clients en disent</h2>
+        <p>5,0 sur 5, sur 16 évaluations Malt. Des extraits, recopiés tels quels.</p>
+      </div>
+      <div class="grid">
+        <figure class="card span-4">
+          <blockquote>« Mission complexe, résultat impeccable. (…) Ce que j'ai particulièrement apprécié : sa disponibilité et sa pédagogie pour m'aider à prendre en main le workflow en autonomie. »</blockquote>
+          <figcaption class="person"><img src="/logos/click-and-prof.png" alt="" width="40" height="40"><span><span class="person__name">Yvanna, Click and Prof</span><span class="person__role">Création d'un agent d'automatisation · 30 mai 2026</span></span></figcaption>
+        </figure>
+        <figure class="card span-4">
+          <blockquote>« Mission parfaitement réalisée. Mise en place d'un Flow Salesforce automatisant l'envoi d'e-mails à la signature d'un marché. (…) Travail sérieux, réactif et très professionnel. »</blockquote>
+          <figcaption class="person"><img src="/logos/acee.png" alt="" width="40" height="40"><span><span class="person__name">Lilia, ACEE</span><span class="person__role">Automatisation Salesforce · 7 novembre 2025</span></span></figcaption>
+        </figure>
+        <figure class="card span-4">
+          <blockquote>« Son intervention a été très appréciée par l'équipe grâce à sa pédagogie, son adaptabilité et son professionnalisme. Une collaboration fluide et efficace que nous recommandons sans hésiter ! »</blockquote>
+          <figcaption class="person"><img src="/logos/maikers.png" alt="" width="40" height="40"><span><span class="person__name">Lina, Maikers Institute</span><span class="person__role">Formation automatisation IA et agents IA · 18 juin 2026</span></span></figcaption>
+        </figure>
+        <figure class="card span-4">
+          <blockquote>« Superbe journée, très riche, très dense avec Alessio qui est formidable, très impliqué, avec bcp de rigueur et de sérieux. Et très sympa ! »</blockquote>
+          <figcaption class="person"><span><span class="person__name">Franck, Image locale</span><span class="person__role">Formation n8n et Claude Code · 6 mai 2026 · trois avis en six semaines</span></span></figcaption>
+        </figure>
+        <figure class="card span-4">
+          <blockquote>« Très satisfait de la prestation. Formateur professionnel, pédagogue et à l'écoute, la mission s'est très bien déroulée. »</blockquote>
+          <figcaption class="person"><img src="/logos/academia-icone.png" alt="" width="40" height="40"><span><span class="person__name">Academia</span><span class="person__role">Formateur IA · 9 septembre 2026 · cinq évaluations à 5 sur 5</span></span></figcaption>
+        </figure>
+        <figure class="card span-4">
+          <blockquote>« Je recommande vivement Alessio avec qui j'ai eu le plaisir de collaborer sur l'automatisation via Make. (…) Toujours à l'écoute, réactif et force de proposition, il a su comprendre rapidement mes besoins et proposer des solutions efficaces et adaptées. »</blockquote>
+          <figcaption class="person"><img src="/logos/paname-avenue.png" alt="" width="40" height="40"><span><span class="person__name">Burhan, directeur général, Paname Avenue</span><span class="person__role">Automatisation avec Make · 2 avril 2026</span></span></figcaption>
+        </figure>
+      </div>
+      <p><a class="link" href="https://www.malt.fr/profile/alessiobenincasa1" rel="noopener">Lire les 16 évaluations sur Malt</a></p>
+    </div>
+  </section>
+
   <section class="section" id="fiche" aria-labelledby="fiche-h">
     <div class="wrap">
       <div class="grid">
@@ -381,7 +473,7 @@ main .card p a, .stack-4 p a { text-decoration: underline; text-underline-offset
         <h2 id="close-h">Passe du copier-coller à tes premiers agents IA</h2>
         <p>Tu sais par quelle tâche commencer, et ce que ça vaut pour ton activité.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://click.benincasa.fr/fiche-de-cadrage" onclick="try{gtag('event','fiche_bouton',{link_url:this.href})}catch(e){}">Recevoir ma roadmap IA offerte<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://calendar.app.google/LuTg9FT7rQymhkB16" target="_blank" rel="noopener" onclick="try{gtag('event','rdv_bouton',{position:'bas'})}catch(e){}">Prendre un rendez-vous<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -410,5 +502,6 @@ main .card p a, .stack-4 p a { text-decoration: underline; text-underline-offset
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
+<script src="/assets/accueil/film.js"></script>
 </body>
 </html>
